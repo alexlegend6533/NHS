@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NHS ADMIN - ROTATING QR</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        body { background: #0a0a0a; color: white; font-family: sans-serif; text-align: center; padding-top: 50px; }
+        #qrcode { background: white; padding: 20px; display: inline-block; border-radius: 10px; }
+        #timer-bar { width: 200px; height: 10px; background: #333; margin: 20px auto; border-radius: 5px; overflow: hidden; }
+        #progress { width: 100%; height: 100%; background: #00ff00; transition: width 1s linear; }
+    </script>
+</head>
+<body>
+    <h1>NHS MEETING LIVE CHECK-IN</h1>
+    <div id="qrcode"></div>
+    <div id="timer-bar"><div id="progress"></div></div>
+    <p id="status">Generating Secure Token...</p>
+
+    <script>
+        // 1. CHANGE THIS TO YOUR ACTUAL GITHUB LINK
+        const STUDENT_PAGE_URL = "https://alexlegend6533.github.io/NHS-QR-ATTENDANCE-as23958798dfg9ufgudskjg325978ysdiug3iu4g2534234p24598y98ycg92375g9sdfb97v9273yn9v7/";
+        const SECRET = "SUPERMAN_STRENGTH_2026"; // Must match index.html
+        
+        const qrcode = new QRCode(document.getElementById("qrcode"), {
+            width: 300,
+            height: 300
+        });
+
+        function updateQR() {
+            const timeBlock = Math.floor(Date.now() / 10000); // 10s intervals
+            // Create a short 8-character hash
+            const token = btoa(SECRET + timeBlock).substring(0, 8).replace(/[/+=]/g, "X");
+            
+            const finalURL = `${STUDENT_PAGE_URL}?t=${token}`;
+            
+            qrcode.clear();
+            qrcode.makeCode(finalURL);
+            
+            console.log("Current Token:", token);
+        }
+
+        // Smooth timer bar logic
+        setInterval(() => {
+            const remaining = 10 - (Math.floor(Date.now() / 1000) % 10);
+            document.getElementById('progress').style.width = (remaining * 10) + "%";
+            if (remaining === 10) updateQR();
+        }, 1000);
+
+        updateQR();
+    </script>
+</body>
+</html>
